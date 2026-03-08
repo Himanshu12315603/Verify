@@ -164,7 +164,7 @@ separate regular collection.
 ## 4. Indexes
 
 Run these once to enable geo and category queries:
-
+Order your favourite snacks — chips, kurkure, kitkat, cold drinks and more.
 ```javascript
 // Geospatial index on reports (for $geoNear queries)
 db.reports.createIndex({ "geo": "2dsphere" })
