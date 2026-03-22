@@ -101,8 +101,9 @@ export default function Navbar({ currentPage, onNavigate, user, onLogin, onLogou
                   <span className="text-red-400 font-medium max-w-[120px] truncate">
                     {user.display_name || user.email}
                   </span>
-                  <span className="text-red-700 text-xs" aria-hidden="true">▾</span>
+                  <span className="text-red-700 text-xs" aria-hidden="true">▼</span>
                 </button>
+
 
                 {/* Dropdown */}
                 {userMenuOpen && (
