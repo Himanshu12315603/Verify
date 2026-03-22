@@ -13,6 +13,7 @@
 import { useState } from 'react'
 import { login, register } from '../lib/api'
 
+
 export default function AuthModal({ mode: initialMode = 'login', onSuccess, onClose }) {
   const [mode,        setMode]        = useState(initialMode)
   const [email,       setEmail]       = useState('')
