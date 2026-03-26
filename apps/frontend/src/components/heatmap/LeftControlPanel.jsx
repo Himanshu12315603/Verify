@@ -22,6 +22,7 @@
 import { useRef, useEffect } from 'react'
 import { useAgentLogs } from '../../hooks/useAgentLogs'
 
+
 const TIME_RANGES = ['1h', '24h', '7d']
 
 const SEV = {
@@ -167,10 +168,10 @@ export default function LeftControlPanel({
                   {spot.label}
                 </span>
                 {spot.isSpikeAnomaly && (
-                  <span style={{ fontSize: 7, padding: '1px 3px', borderRadius: 2, background: 'rgba(239,68,68,0.15)', color: '#ef4444', fontWeight: 700, flexShrink: 0 }}>↑</span>
+                  <span style={{ padding: '1px 3px', borderRadius: 2, background: 'rgba(239,68,68,0.15)', color: '#ef4444', fontWeight: 700, flexShrink: 0, fontSize: 10 }}>↑</span>
                 )}
                 {spot.isCoordinated && (
-                  <span style={{ fontSize: 7, padding: '1px 3px', borderRadius: 2, background: 'rgba(245,158,11,0.15)', color: '#f59e0b', fontWeight: 700, flexShrink: 0 }}>⚡</span>
+                  <span style={{ padding: '1px 3px', borderRadius: 2, background: 'rgba(245,158,11,0.15)', color: '#f59e0b', fontWeight: 700, flexShrink: 0, fontSize: 10 }}>!</span>
                 )}
               </div>
               <span style={{
@@ -243,7 +244,9 @@ export default function LeftControlPanel({
         if (!alerts.length) return null
         return (
           <div style={{ padding: '10px 15px', ...divider }}>
-            <p style={{ ...sectionHeader, color: '#ef4444' }}>⚠ Active Alerts ({alerts.length})</p>
+            <p style={{ ...sectionHeader, color: '#ef4444', display: 'flex', alignItems: 'center', gap: 4 }}>
+              Active Alerts ({alerts.length})
+            </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               {alerts.map(a => {
                 const col = RISK_COLOR[a.riskLevel] ?? '#ef4444'
@@ -255,7 +258,7 @@ export default function LeftControlPanel({
                   }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 2 }}>
                       <span style={{ fontSize: 9, fontWeight: 800, color: col, textTransform: 'uppercase' }}>
-                        {a.type === 'coordinated' ? '⚡ Coordinated' : '↑ Spike'} · {a.riskLevel}
+                        {a.type === 'coordinated' ? '!' : '↑'} {a.type === 'coordinated' ? 'Coordinated' : 'Spike'} · {a.riskLevel}
                       </span>
                       <span style={{ fontSize: 8, color: '#1e293b', padding: '1px 4px', borderRadius: 2, background: `${col}18` }}>LIVE</span>
                     </div>
@@ -317,7 +320,9 @@ export default function LeftControlPanel({
           background:  userLocation ? 'rgba(16,185,129,0.1)' : 'rgba(59,130,246,0.07)',
           color:       userLocation ? '#10b981' : '#60a5fa', transition: 'all 0.2s',
         }}>
-          {userLocation ? '📍 Location Active — Refocus' : '📍 Focus My Location'}
+          <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+            {userLocation ? 'Location Active — Refocus' : 'Focus My Location'}
+          </span>
         </button>
         {locationError && (
           <p style={{ fontSize: 9, color: '#ef4444', marginTop: 4, textAlign: 'center' }}>{locationError}</p>

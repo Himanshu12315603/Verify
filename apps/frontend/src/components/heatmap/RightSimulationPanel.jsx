@@ -15,6 +15,7 @@
 import { useState } from 'react'
 import { useSimulation } from '../../hooks/useSimulation'
 
+
 const CATEGORIES = ['All', 'Health', 'Politics', 'Finance', 'Science', 'Conflict', 'Climate']
 const TIME_RANGES = ['1h', '24h', '7d']
 
@@ -145,8 +146,10 @@ export default function RightSimulationPanel({
               <span style={{ fontSize: 9, color: '#334155' }}>{selectedHotspot.category}</span>
             </div>
             <button onClick={handleClose} style={{
-              background: 'none', border: 'none', color: '#475569', cursor: 'pointer', fontSize: 16, lineHeight: 1,
-            }}>×</button>
+              background: 'none', border: 'none', color: '#475569', cursor: 'pointer', display: 'flex', alignItems: 'center'
+            }}>
+              ✕
+            </button>
           </div>
 
           {/* ── Reality Stability Intelligence block ── */}
@@ -231,7 +234,7 @@ export default function RightSimulationPanel({
               { label: 'Virality', value: `${(selectedHotspot.virality_score ?? 0).toFixed(1)}×`, color: '#f59e0b' },
               {
                 label: 'Trend',
-                value: selectedHotspot.trend === 'up' ? '↑' : selectedHotspot.trend === 'down' ? '↓' : '–',
+                value: selectedHotspot.trend === 'up' ? '↑' : selectedHotspot.trend === 'down' ? '↓' : '-',
                 color: selectedHotspot.trend === 'up' ? '#ef4444' : selectedHotspot.trend === 'down' ? '#10b981' : '#475569',
               },
             ].map(s => (
@@ -246,13 +249,13 @@ export default function RightSimulationPanel({
           {(selectedHotspot.isCoordinated || selectedHotspot.isSpikeAnomaly) && (
             <div style={{ display: 'flex', gap: 5, marginBottom: 8, flexWrap: 'wrap' }}>
               {selectedHotspot.isCoordinated && (
-                <span style={{ fontSize: 9, padding: '2px 7px', borderRadius: 3, background: 'rgba(245,158,11,0.12)', color: '#f59e0b', fontWeight: 700 }}>
-                  ⚡ Coordinated Activity
+                <span style={{ fontSize: 9, padding: '2px 7px', borderRadius: 3, background: 'rgba(245,158,11,0.12)', color: '#f59e0b', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4 }}>
+                  Coordinated Activity
                 </span>
               )}
               {selectedHotspot.isSpikeAnomaly && (
-                <span style={{ fontSize: 9, padding: '2px 7px', borderRadius: 3, background: 'rgba(239,68,68,0.12)', color: '#ef4444', fontWeight: 700 }}>
-                  ↑ Spike Anomaly
+                <span style={{ fontSize: 9, padding: '2px 7px', borderRadius: 3, background: 'rgba(239,68,68,0.12)', color: '#ef4444', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4 }}>
+                  Spike Anomaly
                 </span>
               )}
             </div>
@@ -321,7 +324,9 @@ export default function RightSimulationPanel({
           {/* AI generated Mitigation Plan */}
           {mitigationPlan && (
             <div style={{ padding: '7px 0 9px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-              <p style={{ ...sectionHeader, marginBottom: 5, color: '#8b5cf6' }}>✨ AI Counter-Narrative Ready</p>
+              <p style={{ ...sectionHeader, marginBottom: 5, color: '#8b5cf6', display: 'flex', alignItems: 'center', gap: 4 }}>
+                AI Counter-Narrative Ready
+              </p>
               <p style={{ fontSize: 10, color: '#cbd5e1', lineHeight: 1.4, background: 'rgba(139,92,246,0.1)', padding: '6px 8px', borderRadius: 4, borderLeft: '2px solid #8b5cf6' }}>
                 {mitigationPlan}
               </p>
@@ -351,7 +356,7 @@ export default function RightSimulationPanel({
               background: isRunning ? 'rgba(245,158,11,0.1)' : 'rgba(16,185,129,0.07)',
               color: isRunning ? '#f59e0b' : '#10b981', transition: 'all 0.15s',
             }}>
-              {isRunning ? '⏳ Simulating Impact…' : '▶ Simulate Spread Impact'}
+              {isRunning ? <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}><span className="spinner" style={{width: 12, height: 12, borderWidth: 2}} /> Simulating Impact…</span> : <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>▶ Simulate Spread Impact</span>}
             </button>
 
             <button onClick={handleGenerateCounterNarrative} disabled={isGenerating || mitigationPlan !== null} style={{
@@ -360,7 +365,10 @@ export default function RightSimulationPanel({
               background: 'rgba(139,92,246,0.15)', color: '#c084fc', transition: 'all 0.15s',
               boxShadow: '0 0 10px rgba(139,92,246,0.2)'
             }}>
-              {isGenerating ? '✨ Generating AI Plan...' : `✨ ${actionMap[selectedHotspot.category] || "Generate Counter-Narrative"}`}
+              {isGenerating ? 
+                <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}><span className="spinner" style={{width: 12, height: 12, borderWidth: 2}} /> Generating AI Plan...</span> : 
+                <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>{actionMap[selectedHotspot.category] || "Generate Counter-Narrative"}</span>
+              }
             </button>
           </div>
         </div>
@@ -443,7 +451,7 @@ export default function RightSimulationPanel({
                       fontSize: 12, fontWeight: 700, marginLeft: 'auto',
                       color: n.trend === 'up' ? '#ef4444' : n.trend === 'down' ? '#10b981' : '#334155',
                     }}>
-                      {n.trend === 'up' ? '↑' : n.trend === 'down' ? '↓' : '–'}
+                      {n.trend === 'up' ? '↑' : n.trend === 'down' ? '↓' : '-'}
                     </span>
                   </div>
                   {/* Relative volume bar */}

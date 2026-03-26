@@ -1,5 +1,8 @@
+
+
 /**
  * RegionIntelPanel.jsx — Regional Intelligence overlay.
+
  *
  * Rendered as an absolute-positioned overlay inside the globe container
  * when a country polygon is clicked. Shows intelligence data for:
@@ -148,8 +151,11 @@ export default function RegionIntelPanel({ data, onClose }) {
         </div>
         <button onClick={onClose} style={{
           background: 'none', border: 'none', color: '#475569',
-          cursor: 'pointer', fontSize: 18, lineHeight: 1, padding: '0 2px',
-        }}>×</button>
+          cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 2px',
+        }}>
+          ✕
+        </button>
+
       </div>
 
       <div style={{ padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 10 }}>
