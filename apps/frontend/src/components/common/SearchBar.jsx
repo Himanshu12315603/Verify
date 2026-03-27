@@ -18,7 +18,6 @@ export default function SearchBar({
                 background: 'rgba(4,7,15,0.92)', border: '1px solid rgba(255,255,255,0.1)',
                 borderRadius: 8, overflow: 'hidden', backdropFilter: 'blur(10px)',
             }}>
-                <span style={{ padding: '0 8px', fontSize: 12, color: '#334155', pointerEvents: 'none' }}>🔍</span>
                 <input
                     value={locationQuery}
                     onChange={e => setLocationQuery(e.target.value)}
@@ -42,7 +41,7 @@ export default function SearchBar({
                         fontWeight: 600, transition: 'all 0.15s',
                     }}
                 >
-                    {locationSearching ? '…' : '→'}
+                    {locationSearching ? <span className="spinner" style={{width: 14, height: 14, borderWidth: 2}} /> : '→'}
                 </button>
             </div>
             {searchedLocation && (
@@ -53,12 +52,13 @@ export default function SearchBar({
                     display: 'flex', alignItems: 'center', gap: 6, maxWidth: 180,
                     whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
                 }}>
-                    <span style={{ color: '#f59e0b' }}>📍</span>
                     <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{searchedLocation.name}</span>
                     <button
                         onClick={() => { setSearchedLocation(null); setLocationQuery('') }}
                         style={{ background: 'none', border: 'none', color: '#475569', cursor: 'pointer', padding: 0, fontSize: 12, lineHeight: 1, flexShrink: 0 }}
-                    >×</button>
+                    >
+                        ✕
+                    </button>
                 </div>
             )}
         </div>
