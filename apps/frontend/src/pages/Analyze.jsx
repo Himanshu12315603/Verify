@@ -59,6 +59,7 @@ import {
   submitFeedback,
 } from '../lib/api'
 
+
 /* ─── Media file helpers ─────────────────────────────────────────────────────── */
 
 // MIME type lists for the file-picker accept attribute and drag-and-drop validation.
@@ -144,13 +145,18 @@ const VERDICT_STYLES = {
 }
 
 const SCAM_TYPE_LABELS = {
-  phishing: '🎣 Phishing', advance_fee: '💸 Advance Fee', impersonation: '🎭 Impersonation',
-  lottery: '🎰 Lottery', romance: '💔 Romance', investment: '📈 Investment', other: '⚠ Other',
+  phishing: <span className="flex items-center gap-1">Phishing</span>, 
+  advance_fee: <span className="flex items-center gap-1">Advance Fee</span>, 
+  impersonation: <span className="flex items-center gap-1">Impersonation</span>,
+  lottery: <span className="flex items-center gap-1">Lottery</span>, 
+  romance: <span className="flex items-center gap-1">Romance</span>, 
+  investment: <span className="flex items-center gap-1">Investment</span>, 
+  other: <span className="flex items-center gap-1">Other</span>,
 }
 
 /* ─── shared sub-components ──────────────────────────────────────────────────── */
 
-function Tab({ id, label, icon, active, onClick }) {
+function Tab({ id, label, active, onClick }) {
   return (
     <button
       onClick={() => onClick(id)}
@@ -160,7 +166,7 @@ function Tab({ id, label, icon, active, onClick }) {
         ? { background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.25)' }
         : { background: 'transparent', border: '1px solid transparent' }}
     >
-      <span>{icon}</span>{label}
+      {label}
     </button>
   )
 }
@@ -204,7 +210,9 @@ function FactCard({ result, onSave, saveState, onNavigate }) {
   return (
     <div className="rounded-2xl p-6 flex flex-col gap-5"
       style={{ background: vs.bg, border: `1px solid ${vs.border}` }}>
-      <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: vs.color }}>🔍 Fact Check</p>
+      <p className="text-xs font-semibold uppercase tracking-widest flex items-center gap-2" style={{ color: vs.color }}>
+        Fact Check
+      </p>
 
       <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
         <ConfidenceMeter value={result.confidence} color={vs.color} />
@@ -219,7 +227,9 @@ function FactCard({ result, onSave, saveState, onNavigate }) {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="rounded-xl p-4" style={{ background: 'rgba(16,185,129,0.05)', border: '1px solid rgba(16,185,129,0.12)' }}>
-          <p className="text-emerald-400 text-xs font-semibold mb-2">✓ Supporting</p>
+          <p className="text-emerald-400 text-xs font-semibold mb-2 flex items-center gap-1.5">
+            ✓ Supporting
+          </p>
           <ul className="space-y-1.5">
             {result.pro_points?.map((pt, i) => (
               <li key={i} className="text-slate-400 text-xs flex gap-2">
@@ -229,7 +239,9 @@ function FactCard({ result, onSave, saveState, onNavigate }) {
           </ul>
         </div>
         <div className="rounded-xl p-4" style={{ background: 'rgba(239,68,68,0.05)', border: '1px solid rgba(239,68,68,0.12)' }}>
-          <p className="text-red-400 text-xs font-semibold mb-2">✕ Contradicting</p>
+          <p className="text-red-400 text-xs font-semibold mb-2 flex items-center gap-1.5">
+            ✕ Contradicting
+          </p>
           <ul className="space-y-1.5">
             {result.con_points?.map((pt, i) => (
               <li key={i} className="text-slate-400 text-xs flex gap-2">
@@ -247,7 +259,7 @@ function FactCard({ result, onSave, saveState, onNavigate }) {
             <a key={i} href={s.url} target="_blank" rel="noopener noreferrer"
               className="flex items-center gap-2 text-xs text-slate-500 hover:text-red-400 transition-colors mb-1">
               <span className="text-slate-700 font-mono shrink-0">[{i + 1}]</span>{s.title}
-              <span className="text-slate-700">↗</span>
+              <span>↗</span>
             </a>
           ))}
         </div>
@@ -265,7 +277,7 @@ function FactCard({ result, onSave, saveState, onNavigate }) {
                 onClick={() => onNavigate('reports')}
                 className="text-xs text-violet-400 hover:text-violet-300 transition-colors underline underline-offset-2"
               >
-                View Reports →
+                View Reports <span className="inline ml-1">↗</span>
               </button>
             )}
           </>
@@ -278,9 +290,9 @@ function FactCard({ result, onSave, saveState, onNavigate }) {
             {saveState === 'saving' ? (
               <><span className="spinner" style={{ width: 10, height: 10, borderWidth: 1.5 }} /> Saving…</>
             ) : saveState === 'error' ? (
-              '⚠ Retry Save'
+              <span className="flex items-center gap-1.5"><span className="font-bold">!</span> Retry Save</span>
             ) : (
-              '💾 Save to Reports'
+              <span className="flex items-center gap-1.5">Save to Reports</span>
             )}
           </button>
         )}
@@ -298,12 +310,15 @@ function ScamCard({ result, feedback, onFeedback }) {
   return (
     <div className="rounded-2xl p-6 flex flex-col gap-4"
       style={{ background: bg, border: `1px solid ${border}` }}>
-      <p className="text-xs font-semibold uppercase tracking-widest" style={{ color }}>🚨 Scam Check</p>
+      <p className="text-xs font-semibold uppercase tracking-widest flex items-center gap-2" style={{ color }}>
+         Scam Check
+      </p>
 
       <div className="flex items-center gap-3 flex-wrap">
         <div className="flex items-center gap-2 px-4 py-1.5 rounded-full font-bold text-sm"
           style={{ background: isScam ? 'rgba(239,68,68,0.15)' : 'rgba(16,185,129,0.12)', border: `1px solid ${border}`, color }}>
-          {isScam ? '⚠ Likely Scam' : '✓ Likely Legitimate'}
+          {isScam ? <span className="font-bold">!</span> : <span className="font-bold">✓</span>}
+          {isScam ? 'Likely Scam' : 'Likely Legitimate'}
         </div>
         {result.scam_type && SCAM_TYPE_LABELS[result.scam_type] && (
           <span className="text-xs px-3 py-1 rounded-full"
@@ -333,7 +348,7 @@ function ScamCard({ result, feedback, onFeedback }) {
               border: feedback === r ? (r === 'up' ? '1px solid rgba(16,185,129,0.4)' : '1px solid rgba(239,68,68,0.35)') : '1px solid rgba(255,255,255,0.08)',
               color: feedback === r ? (r === 'up' ? '#10b981' : '#ef4444') : '#64748b',
             }}>
-            {r === 'up' ? '👍' : '👎'}
+             {r === 'up' ? 'Yes' : 'No'}
           </button>
         ))}
         {feedback && <span className="text-xs text-slate-600">Thanks!</span>}
@@ -350,7 +365,7 @@ function DeepfakeCard({ result, mediaKind }) {
   const pct     = Math.round(result.confidence * 100)
   const c       = 2 * Math.PI * 36
 
-  const kindLabel = { image: '🖼 Image', audio: '🎵 Audio', video: '🎬 Video' }[mediaKind] ?? 'Media'
+  const kindLabel = { image: <span className="flex items-center gap-1">Image</span>, audio: <span className="flex items-center gap-1">Audio</span>, video: <span className="flex items-center gap-1">Video</span> }[mediaKind] ?? 'Media'
   const verdictLabel = mediaKind === 'audio'
     ? (isFlag ? 'Synthetic / Cloned' : 'Likely Authentic')
     : (isFlag ? 'Deepfake Detected'  : 'Likely Authentic')
@@ -379,7 +394,8 @@ function DeepfakeCard({ result, mediaKind }) {
         <div className="flex-1">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full font-bold text-sm mb-3"
             style={{ background: bg, border: `1px solid ${border}`, color }}>
-            {isFlag ? '⚠ ' : '✓ '}{verdictLabel}
+            {isFlag ? <span className="font-bold">!</span> : <span className="font-bold">✓</span>}
+            {verdictLabel}
           </div>
           <p className="text-slate-400 text-sm leading-relaxed">{result.reasoning}</p>
         </div>
@@ -427,7 +443,7 @@ function DebateAgentCard({ label, icon, argument, sources, color, bg, border }) 
 
   return (
     <div className="rounded-xl p-5" style={{ background: bg, border: `1px solid ${border}` }}>
-      <p className="text-xs font-semibold mb-3" style={{ color }}>{icon} {label}</p>
+      <p className="text-xs font-semibold mb-3" style={{ color }}>{label}</p>
       <p className="text-slate-300 text-sm leading-relaxed mb-4">
         {renderArgument(argument)}
       </p>
@@ -468,7 +484,6 @@ function DebateBox({ debate }) {
         className="w-full flex items-center justify-between px-6 py-4 text-left transition-colors hover:bg-white/[0.02]"
         style={{ background: 'rgba(255,255,255,0.02)' }}>
         <div className="flex items-center gap-3">
-          <span className="text-base select-none">⚖️</span>
           <span className="text-sm font-semibold text-slate-300">AI Debate Transcript</span>
           <span className="text-xs px-2 py-0.5 rounded-full text-slate-500"
             style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}>
@@ -484,7 +499,6 @@ function DebateBox({ debate }) {
           {/* Agent A — Pro */}
           <DebateAgentCard
             label="Agent A — Supporting Evidence"
-            icon="🟢"
             argument={debate.pro_argument}
             sources={debate.pro_sources}
             color="#10b981"
@@ -495,7 +509,6 @@ function DebateBox({ debate }) {
           {/* Agent B — Con */}
           <DebateAgentCard
             label="Agent B — Counter Evidence"
-            icon="🔴"
             argument={debate.con_argument}
             sources={debate.con_sources}
             color="#ef4444"
@@ -521,9 +534,9 @@ function DebateBox({ debate }) {
 /* ─── YouTube AI-detection result card ───────────────────────────────────────── */
 
 const YT_VERDICT_STYLES = {
-  AI_GENERATED:  { color: '#ef4444', label: 'AI Generated',   bg: 'rgba(239,68,68,0.08)',  border: 'rgba(239,68,68,0.25)',  icon: '🤖' },
-  HUMAN_CREATED: { color: '#10b981', label: 'Human Created',  bg: 'rgba(16,185,129,0.08)', border: 'rgba(16,185,129,0.25)', icon: '👤' },
-  UNCERTAIN:     { color: '#f59e0b', label: 'Uncertain',       bg: 'rgba(245,158,11,0.08)', border: 'rgba(245,158,11,0.25)', icon: '❓' },
+  AI_GENERATED:  { color: '#ef4444', label: 'AI Generated',   bg: 'rgba(239,68,68,0.08)',  border: 'rgba(239,68,68,0.25)' },
+  HUMAN_CREATED: { color: '#10b981', label: 'Human Created',  bg: 'rgba(16,185,129,0.08)', border: 'rgba(16,185,129,0.25)' },
+  UNCERTAIN:     { color: '#f59e0b', label: 'Uncertain',       bg: 'rgba(245,158,11,0.08)', border: 'rgba(245,158,11,0.25)' },
 }
 
 function YouTubeCard({ result }) {
@@ -548,7 +561,7 @@ function YouTubeCard({ result }) {
       {/* ── Header ── */}
       <div className="px-6 pt-6 pb-4 flex flex-col gap-4">
         <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: vs.color }}>
-          ▶️ YouTube AI-Content Detection
+          YouTube AI-Content Detection
         </p>
 
         <div className="flex gap-4 items-start">
@@ -565,7 +578,9 @@ function YouTubeCard({ result }) {
             </div>
           ) : (
             <div className="w-28 h-20 rounded-lg shrink-0 flex items-center justify-center text-2xl"
-              style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>▶️</div>
+              style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>
+              ▶
+            </div>
           )}
 
           {/* Title + verdict */}
@@ -575,7 +590,7 @@ function YouTubeCard({ result }) {
             <div className="flex items-center gap-3 flex-wrap">
               <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-bold text-sm"
                 style={{ background: vs.bg, border: `1px solid ${vs.border}`, color: vs.color }}>
-                {vs.icon} {vs.label}
+                 {vs.label}
               </div>
               <span className="text-xl font-black" style={{ color: vs.color }}>{result.confidence}%</span>
               {!result.has_transcript && (
@@ -594,7 +609,9 @@ function YouTubeCard({ result }) {
       {/* ── Indicators ── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 px-6 pb-4">
         <div className="rounded-xl p-4" style={{ background: 'rgba(239,68,68,0.05)', border: '1px solid rgba(239,68,68,0.12)' }}>
-          <p className="text-red-400 text-xs font-semibold mb-2">🤖 AI Indicators</p>
+          <p className="text-red-400 text-xs font-semibold mb-2 flex items-center gap-1.5">
+             AI Indicators
+          </p>
           {result.ai_indicators.length > 0 ? (
             <ul className="space-y-1">
               {result.ai_indicators.map((ind, i) => (
@@ -606,7 +623,9 @@ function YouTubeCard({ result }) {
           ) : <p className="text-slate-600 text-xs">None detected.</p>}
         </div>
         <div className="rounded-xl p-4" style={{ background: 'rgba(16,185,129,0.05)', border: '1px solid rgba(16,185,129,0.12)' }}>
-          <p className="text-emerald-400 text-xs font-semibold mb-2">👤 Human Indicators</p>
+          <p className="text-emerald-400 text-xs font-semibold mb-2 flex items-center gap-1.5">
+             Human Indicators
+          </p>
           {result.human_indicators.length > 0 ? (
             <ul className="space-y-1">
               {result.human_indicators.map((ind, i) => (
@@ -641,8 +660,7 @@ function YouTubeCard({ result }) {
           className="w-full flex items-center justify-between px-6 py-4 text-left transition-colors hover:bg-white/[0.02]"
           style={{ background: 'rgba(255,255,255,0.02)' }}>
           <div className="flex items-center gap-3">
-            <span className="text-base select-none">⚖️</span>
-            <span className="text-sm font-semibold text-slate-300">AI Debate Transcript</span>
+             <span className="text-sm font-semibold text-slate-300">AI Debate Transcript</span>
             <span className="text-xs px-2 py-0.5 rounded-full text-slate-500"
               style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}>
               3 agents
@@ -655,17 +673,23 @@ function YouTubeCard({ result }) {
           <div className="px-6 pb-6 pt-3 space-y-4">
             {/* Defender */}
             <div className="rounded-xl p-5" style={{ background: 'rgba(16,185,129,0.04)', border: '1px solid rgba(16,185,129,0.14)' }}>
-              <p className="text-xs font-semibold text-emerald-400 mb-3">👤 Agent A — Human Creation Defender</p>
+              <p className="text-xs font-semibold text-emerald-400 mb-3 flex items-center gap-2">
+                 Agent A — Human Creation Defender
+              </p>
               <p className="text-slate-300 text-sm leading-relaxed">{renderArg(result.defender_argument)}</p>
             </div>
             {/* Prosecutor */}
             <div className="rounded-xl p-5" style={{ background: 'rgba(239,68,68,0.04)', border: '1px solid rgba(239,68,68,0.14)' }}>
-              <p className="text-xs font-semibold text-red-400 mb-3">🤖 Agent B — AI Generation Prosecutor</p>
+              <p className="text-xs font-semibold text-red-400 mb-3 flex items-center gap-2">
+                 Agent B — AI Generation Prosecutor
+              </p>
               <p className="text-slate-300 text-sm leading-relaxed">{renderArg(result.prosecutor_argument)}</p>
             </div>
             {/* Judge */}
             <div className="rounded-xl p-5" style={{ background: 'rgba(99,102,241,0.05)', border: '1px solid rgba(99,102,241,0.16)' }}>
-              <p className="text-xs font-semibold text-indigo-400 mb-3">⚖️ Judge — Final Reasoning</p>
+              <p className="text-xs font-semibold text-indigo-400 mb-3 flex items-center gap-2">
+                 Judge — Final Reasoning
+              </p>
               <p className="text-slate-300 text-sm leading-relaxed whitespace-pre-wrap">{result.judge_reasoning}</p>
             </div>
           </div>
@@ -678,18 +702,18 @@ function YouTubeCard({ result }) {
 /* ─── pipeline step labels (shown during fact-check loading) ─────────────────── */
 
 const PIPELINE_STEPS = [
-  { icon: '🔍', label: 'Searching the web for evidence…' },
-  { icon: '🟢', label: 'Agent A building supporting case…' },
-  { icon: '🔴', label: 'Agent B building counter-case…' },
-  { icon: '⚖️', label: 'Judge deliberating final verdict…' },
+  { label: 'Searching the web for evidence…' },
+  { label: 'Agent A building supporting case…' },
+  { label: 'Agent B building counter-case…' },
+  { label: 'Judge deliberating final verdict…' },
 ]
 
 const YT_PIPELINE_STEPS = [
-  { icon: '▶️', label: 'Extracting transcript and metadata…' },
-  { icon: '🖼', label: 'Scanning thumbnail for AI generation…' },
-  { icon: '👤', label: 'Defender building human-creation case…' },
-  { icon: '🤖', label: 'Prosecutor building AI-generation case…' },
-  { icon: '⚖️', label: 'Judge issuing verdict…' },
+  { label: 'Extracting transcript and metadata…' },
+  { label: 'Scanning thumbnail for AI generation…' },
+  { label: 'Defender building human-creation case…' },
+  { label: 'Prosecutor building AI-generation case…' },
+  { label: 'Judge issuing verdict…' },
 ]
 
 /* ─── main component ─────────────────────────────────────────────────────────── */
@@ -868,7 +892,6 @@ export default function Analyze({ onNavigate }) {
   const isYT        = tab === 'url' && isYouTubeUrl(url)
   const hasResults  = factResult || scamResult || deepfakeResult || youtubeResult
   const kind        = mediaFile ? detectKind(mediaFile) : null
-  const kindIcon    = { image: '🖼', audio: '🎵', video: '🎬' }
 
   return (
     <div className="relative max-w-5xl mx-auto px-5 py-14">
@@ -914,9 +937,9 @@ export default function Analyze({ onNavigate }) {
 
         {/* Tab strip */}
         <div className="flex flex-wrap gap-2 mb-7">
-          <Tab id="url"   label="URL"   icon="🔗" active={tab === 'url'}   onClick={(t) => { setTab(t); clearResults() }} />
-          <Tab id="text"  label="Text"  icon="📝" active={tab === 'text'}  onClick={(t) => { setTab(t); clearResults() }} />
-          <Tab id="media" label="Media" icon="🎬" active={tab === 'media'} onClick={(t) => { setTab(t); clearResults() }} />
+          <Tab id="url"   label="URL"   active={tab === 'url'}   onClick={(t) => { setTab(t); clearResults() }} />
+          <Tab id="text"  label="Text"  active={tab === 'text'}  onClick={(t) => { setTab(t); clearResults() }} />
+          <Tab id="media" label="Media" active={tab === 'media'} onClick={(t) => { setTab(t); clearResults() }} />
         </div>
 
         {/* What runs label */}
@@ -930,8 +953,8 @@ export default function Analyze({ onNavigate }) {
         {tab === 'url' && (
           <div className="space-y-4">
             <div className="relative">
-              <div className="absolute left-4 top-1/2 -translate-y-1/2 text-lg select-none pointer-events-none">
-                {isYT ? '▶️' : '🌐'}
+              <div className="absolute left-4 top-1/2 -translate-y-1/2 text-lg select-none pointer-events-none text-slate-500">
+                {isYT ? <span className="font-bold">▶</span> : <span className="font-bold">🌐</span>}
               </div>
               <input type="url" value={url} onChange={(e) => setUrl(e.target.value)}
                 placeholder="https://example.com/article  or  https://youtu.be/..."
@@ -940,7 +963,7 @@ export default function Analyze({ onNavigate }) {
             {isYT && (
               <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl text-sm text-amber-400"
                 style={{ background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.2)' }}>
-                <span>▶️</span> YouTube detected — transcript and metadata will be extracted.
+                 YouTube detected — transcript and metadata will be extracted.
               </div>
             )}
           </div>
@@ -972,7 +995,7 @@ export default function Analyze({ onNavigate }) {
                 borderColor: dragOver ? 'rgba(239,68,68,0.6)' : 'rgba(255,255,255,0.1)',
                 background:  dragOver ? 'rgba(239,68,68,0.05)' : 'rgba(255,255,255,0.01)',
               }}>
-              <span className="text-4xl select-none">{mediaFile ? (kindIcon[kind] ?? '📁') : '📂'}</span>
+              <span className="text-slate-500 text-2xl font-black">{mediaFile ? '[ FILE ]' : '[ DROP MEDIA ]'}</span>
               {mediaFile ? (
                 <>
                   <p className="text-white font-semibold">{mediaFile.name}</p>
@@ -989,12 +1012,10 @@ export default function Analyze({ onNavigate }) {
             </div>
             <input ref={fileRef} type="file" accept={ALL_MEDIA_TYPES.join(',')} className="hidden"
               onChange={(e) => selectFile(e.target.files?.[0])} />
-            {mediaFile && (
               <button onClick={(e) => { e.stopPropagation(); setMediaFile(null); clearResults() }}
-                className="mt-3 text-xs text-slate-600 hover:text-red-400 transition-colors">
-                ✕ Remove file
+                className="mt-3 text-xs text-slate-600 hover:text-red-400 transition-colors flex items-center gap-1 mx-auto">
+                 Remove file
               </button>
-            )}
           </div>
         )}
 
@@ -1011,7 +1032,7 @@ export default function Analyze({ onNavigate }) {
           <div className="flex items-center gap-4">
             <button onClick={handleAnalyse} disabled={!canSubmit}
               className="btn-primary px-9 py-3.5 flex items-center gap-2.5 disabled:opacity-40 disabled:cursor-not-allowed">
-              {loading ? <><span className="spinner" />Analysing…</> : <><span>🔍</span>Analyse</>}
+              {loading ? <><span className="spinner" />Analysing…</> : <>Analyse</>}
             </button>
             {loading && tab === 'media' && (
               <p className="text-xs text-slate-600 animate-pulse">Running detection…</p>
@@ -1036,7 +1057,7 @@ export default function Analyze({ onNavigate }) {
                 return (
                   <div key={i} className="flex items-center gap-2 text-xs transition-all duration-300"
                     style={{ color: done ? '#10b981' : active ? '#e2e8f0' : '#334155', opacity: done || active ? 1 : 0.45 }}>
-                    <span style={{ fontSize: 11 }}>{done ? '✓' : step.icon}</span>
+                    <span style={{ fontSize: 11 }}>{done ? <span className="font-bold">✓</span> : '-'}</span>
                     <span className={active ? 'animate-pulse' : ''}>{step.label}</span>
                   </div>
                 )
