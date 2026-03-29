@@ -13,6 +13,7 @@
 import { useCallback, useRef, useState } from 'react'
 import { analyzeDeepfakeAudio, analyzeDeepfakeImage, analyzeDeepfakeVideo } from '../lib/api'
 
+
 /* ─── constants ─────────────────────────────────────────────────────────────── */
 
 const ACCEPTED_MEDIA = {
@@ -139,7 +140,12 @@ export default function Deepfake() {
   }
 
   const kind    = file ? detectKind(file) : null
-  const kindIcon = { image: '🖼', audio: '🎵', video: '🎬', unknown: '📁' }
+  const kindIcon = { 
+    image: <div className="p-3 bg-white/5 rounded-full text-sm font-bold tracking-widest text-slate-400">[ IMG ]</div>, 
+    audio: <div className="p-3 bg-white/5 rounded-full text-sm font-bold tracking-widest text-slate-400">[ AUD ]</div>, 
+    video: <div className="p-3 bg-white/5 rounded-full text-sm font-bold tracking-widest text-slate-400">[ VID ]</div>, 
+    unknown: <div className="p-3 bg-white/5 rounded-full text-sm font-bold tracking-widest text-slate-400">[ DOC ]</div> 
+  }
 
   const flagged    = result?.flagged ?? false
   const resultColor = flagged ? '#ef4444' : '#10b981'
@@ -190,7 +196,7 @@ export default function Deepfake() {
             background:  dragOver ? 'rgba(239,68,68,0.05)' : 'rgba(255,255,255,0.01)',
           }}
         >
-          <span className="text-5xl select-none">{file ? (kindIcon[kind] ?? '📁') : '📂'}</span>
+          {file ? (kindIcon[kind] ?? <div className="p-3 bg-white/5 rounded-full"><span className="text-2xl">📄</span></div>) : <div className="p-3 bg-white/5 rounded-full"><span className="text-2xl">📂</span></div>}
           {file ? (
             <>
               <p className="text-white font-semibold">{file.name}</p>
@@ -217,7 +223,7 @@ export default function Deepfake() {
         {/* Type pills */}
         <div className="flex flex-wrap gap-2 mt-4">
           {[
-            { icon: '🖼', label: 'Images (JPG, PNG, WebP)' },
+            { icon: '🖼️', label: 'Images (JPG, PNG, WebP)' },
             { icon: '🎵', label: 'Audio (MP3, WAV, OGG)' },
             { icon: '🎬', label: 'Video (MP4, WebM)' },
           ].map(({ icon, label }) => (
@@ -226,7 +232,7 @@ export default function Deepfake() {
               className="text-xs text-slate-600 px-3 py-1 rounded-full"
               style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}
             >
-              {icon}  {label}
+              <span className="flex items-center gap-1.5">{icon} {label}</span>
             </span>
           ))}
         </div>
@@ -236,7 +242,9 @@ export default function Deepfake() {
             onClick={(e) => { e.stopPropagation(); setFile(null); setResult(null) }}
             className="mt-3 text-xs text-slate-600 hover:text-red-400 transition-colors"
           >
-            ✕ Remove file
+            <span className="flex items-center justify-center">
+              ✕ Remove file
+            </span>
           </button>
         )}
 
@@ -262,17 +270,7 @@ export default function Deepfake() {
               border: '1px solid rgba(239,68,68,0.35)',
             }}
           >
-            {loading ? (
-              <>
-                <span className="spinner" />
-                Analysing…
-              </>
-            ) : (
-              <>
-                <span>🔍</span>
-                Scan for Deepfake
-              </>
-            )}
+              {loading ? <span className="spinner" /> : <span>🔍 Analyse</span>}
           </button>
           {loading && (
             <p className="text-xs text-slate-600 animate-pulse">
@@ -299,7 +297,10 @@ export default function Deepfake() {
                 className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-lg font-bold mb-3"
                 style={{ background: flagged ? 'rgba(239,68,68,0.12)' : 'rgba(16,185,129,0.12)', border: `1px solid ${resultBorder}`, color: resultColor }}
               >
-                {flagged ? '⚠ ' : '✓ '}{verdictLabel}
+                <span className="flex items-center gap-2">
+                  {flagged ? <span className="font-bold">!</span> : <span className="font-bold">✓</span>}
+                  {verdictLabel}
+                </span>
               </div>
 
               <p className="text-slate-400 text-sm leading-relaxed max-w-xl">
