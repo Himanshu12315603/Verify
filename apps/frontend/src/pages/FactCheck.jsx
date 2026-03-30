@@ -14,6 +14,7 @@
 import { useState, useRef, useCallback } from 'react'
 import { submitClaim, saveReport } from '../lib/api'
 
+
 /* ─── helpers ─────────────────────────────────────────────────────────────── */
 
 const isYouTubeUrl = (str) =>
@@ -68,7 +69,7 @@ const VERDICT_STYLES = {
 
 /* ─── sub-components ─────────────────────────────────────────────────────── */
 
-function Tab({ id, label, icon, active, onClick }) {
+function Tab({ id, label, active, onClick }) {
   return (
     <button
       onClick={() => onClick(id)}
@@ -84,7 +85,6 @@ function Tab({ id, label, icon, active, onClick }) {
           : { background: 'transparent', border: '1px solid transparent' }
       }
     >
-      <span>{icon}</span>
       {label}
     </button>
   )
@@ -216,26 +216,21 @@ export default function FactCheck() {
       >
         {/* Tab strip */}
         <div className="flex flex-wrap gap-2 mb-7">
-          <Tab id="url"   label="URL"   icon="🔗" active={tab === 'url'}   onClick={setTab} />
-          <Tab id="text"  label="Text"  icon="📝" active={tab === 'text'}  onClick={setTab} />
-          <Tab id="media" label="Media" icon="🎬" active={tab === 'media'} onClick={setTab} />
+          <Tab id="url"   label="URL"   active={tab === 'url'}   onClick={setTab} />
+          <Tab id="text"  label="Text"  active={tab === 'text'}  onClick={setTab} />
+          <Tab id="media" label="Media" active={tab === 'media'} onClick={setTab} />
         </div>
 
         {/* ── URL tab ── */}
         {tab === 'url' && (
           <div className="space-y-4">
             <div className="relative">
-              <div
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-lg select-none pointer-events-none"
-              >
-                {isYT ? '▶️' : '🌐'}
-              </div>
               <input
                 type="url"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="https://example.com/article  or  https://youtu.be/..."
-                className="input-field w-full pl-12"
+                className="input-field w-full pl-4"
               />
             </div>
 
@@ -244,7 +239,7 @@ export default function FactCheck() {
                 className="flex items-center gap-2.5 px-4 py-3 rounded-xl text-sm text-amber-400"
                 style={{ background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.2)' }}
               >
-                <span>▶️</span>
+                <span>▶</span>
                 YouTube detected — transcript and metadata will be extracted for analysis.
               </div>
             )}
@@ -291,7 +286,7 @@ export default function FactCheck() {
                 background:  dragOver ? 'rgba(16,185,129,0.05)' : 'rgba(255,255,255,0.01)',
               }}
             >
-              <span className="text-4xl select-none">{mediaFile ? '✅' : '📂'}</span>
+              <span className="text-4xl select-none font-bold">{mediaFile ? '✓' : '+'}</span>
               {mediaFile ? (
                 <>
                   <p className="text-white font-semibold">{mediaFile.name}</p>
@@ -318,17 +313,16 @@ export default function FactCheck() {
               }}
             />
 
-            {/* Media type pills */}
-            <div className="flex flex-wrap gap-2 mt-4">
-              {['🖼  Images (JPG, PNG, WebP)', '🎵  Audio (MP3, WAV, OGG)', '🎬  Video (MP4, WebM)'].map((p) => (
-                <span
-                  key={p}
-                  className="text-xs text-slate-600 px-3 py-1 rounded-full"
-                  style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}
-                >
-                  {p}
-                </span>
-              ))}
+            <div className="flex flex-wrap gap-2 mt-4 text-xs text-slate-600">
+              <span className="flex items-center gap-1.5 px-3 py-1 rounded-full" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}>
+                Images (JPG, PNG, WebP)
+              </span>
+              <span className="flex items-center gap-1.5 px-3 py-1 rounded-full" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}>
+                Audio (MP3, WAV, OGG)
+              </span>
+              <span className="flex items-center gap-1.5 px-3 py-1 rounded-full" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}>
+                Video (MP4, WebM)
+              </span>
             </div>
 
             {mediaFile && (
@@ -366,7 +360,6 @@ export default function FactCheck() {
               </>
             ) : (
               <>
-                <span>🔍</span>
                 Analyse Claim
               </>
             )}
@@ -408,7 +401,9 @@ export default function FactCheck() {
               className="rounded-xl p-5"
               style={{ background: 'rgba(16,185,129,0.05)', border: '1px solid rgba(16,185,129,0.15)' }}
             >
-              <p className="text-emerald-400 font-semibold text-sm mb-3">✓ Supporting evidence</p>
+              <p className="text-emerald-400 font-semibold text-sm mb-3 flex items-center gap-2">
+                ✓ Supporting evidence
+              </p>
               <ul className="space-y-2">
                 {result.pro_points.map((pt, i) => (
                   <li key={i} className="text-slate-400 text-sm flex gap-2">
@@ -424,7 +419,9 @@ export default function FactCheck() {
               className="rounded-xl p-5"
               style={{ background: 'rgba(239,68,68,0.05)', border: '1px solid rgba(239,68,68,0.15)' }}
             >
-              <p className="text-red-400 font-semibold text-sm mb-3">✕ Contradicting evidence</p>
+              <p className="text-red-400 font-semibold text-sm mb-3 flex items-center gap-2">
+                ✕ Contradicting evidence
+              </p>
               <ul className="space-y-2">
                 {result.con_points.map((pt, i) => (
                   <li key={i} className="text-slate-400 text-sm flex gap-2">
@@ -450,7 +447,7 @@ export default function FactCheck() {
                 >
                   <span className="text-slate-700 font-mono text-xs shrink-0">[{i + 1}]</span>
                   {s.title}
-                  <span className="text-slate-700 text-xs">↗</span>
+                  <span className="ml-0.5">↗</span>
                 </a>
               ))}
             </div>
@@ -462,7 +459,7 @@ export default function FactCheck() {
               className="btn-secondary text-sm px-5 py-2.5 flex items-center gap-2"
               onClick={handleSave}
             >
-              💾 Save to Reports
+              Save to Reports
             </button>
             <button
               className="text-sm text-slate-600 hover:text-slate-400 transition-colors px-3"
