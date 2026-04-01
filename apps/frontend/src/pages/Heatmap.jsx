@@ -505,7 +505,7 @@ export default function Heatmap() {
                   labelsData={searchMarkers}
                   labelLat={d => d.lat}
                   labelLng={d => d.lng}
-                  labelText={d => `📍 ${d.name}`}
+                  labelText={d => d.name}
                   labelSize={0.55}
                   labelColor={() => '#fbbf24'}
                   labelDotRadius={0.4}
@@ -530,8 +530,8 @@ export default function Heatmap() {
                   <div style="background:rgba(4,7,15,0.97);border:1px solid ${c}88;border-radius:8px;padding:7px 11px;font-size:11px;white-space:nowrap;box-shadow:0 4px 20px ${c}40;max-width:240px;">
                     <div style="color:${c};font-weight:800;font-size:13px;margin-bottom:4px;display:flex;align-items:center;gap:6px;">
                       ${p.label}
-                      ${p.isSpikeAnomaly ? '<span style="font-size:9px;background:rgba(239,68,68,0.2);color:#ef4444;padding:1px 5px;border-radius:3px;">↑ SPIKE</span>' : ''}
-                      ${p.isCoordinated ? '<span style="font-size:9px;background:rgba(245,158,11,0.2);color:#f59e0b;padding:1px 5px;border-radius:3px;">⚡ COORD</span>' : ''}
+                      ${p.isSpikeAnomaly ? '<span style="font-size:9px;background:rgba(239,68,68,0.2);color:#ef4444;padding:1px 5px;border-radius:3px;">SPIKE</span>' : ''}
+                      ${p.isCoordinated ? '<span style="font-size:9px;background:rgba(245,158,11,0.2);color:#f59e0b;padding:1px 5px;border-radius:3px;">COORD</span>' : ''}
                     </div>
                     ${hasScore ? `
                     <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
