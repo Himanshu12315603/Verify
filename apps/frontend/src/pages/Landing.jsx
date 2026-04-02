@@ -35,7 +35,6 @@
 
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
-
 export default function Landing({ onNavigate }) {
   const containerRef = useRef(null)
   const { scrollYProgress } = useScroll({
@@ -89,7 +88,7 @@ export default function Landing({ onNavigate }) {
             <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
               <button
                 onClick={() => onNavigate('analyze')}
-                className="bg-gradient-to-r from-red-500 to-red-700 hover:scale-105 transition-transform px-8 py-3 rounded-md font-medium"
+                className="bg-gradient-to-r from-red-500 to-red-700 hover:scale-105 transition-transform px-8 py-3 rounded-md font-medium flex items-center justify-center gap-2"
               >
                 Launch Verification →
               </button>
