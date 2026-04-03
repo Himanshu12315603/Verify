@@ -12,6 +12,7 @@
 import { useState } from 'react'
 import { checkScam, submitFeedback } from '../lib/api'
 
+
 /* ─── mock fallback ─────────────────────────────────────────────────────────── */
 
 const MOCK_RESULT = {
@@ -25,13 +26,13 @@ const MOCK_RESULT = {
 /* ─── scam-type labels ──────────────────────────────────────────────────────── */
 
 const SCAM_TYPE_LABELS = {
-  phishing:    '🎣 Phishing',
-  advance_fee: '💸 Advance Fee',
-  impersonation: '🎭 Impersonation',
-  lottery:     '🎰 Lottery / Prize',
-  romance:     '💔 Romance Scam',
-  investment:  '📈 Investment Fraud',
-  other:       '⚠ Other Scam',
+  phishing:    <span className="flex items-center gap-1.5">Phishing</span>,
+  advance_fee: <span className="flex items-center gap-1.5">Advance Fee</span>,
+  impersonation: <span className="flex items-center gap-1.5">Impersonation</span>,
+  lottery:     <span className="flex items-center gap-1.5">Lottery / Prize</span>,
+  romance:     <span className="flex items-center gap-1.5">Romance Scam</span>,
+  investment:  <span className="flex items-center gap-1.5">Investment Fraud</span>,
+  other:       <span className="flex items-center gap-1.5">Other Scam</span>,
 }
 
 /* ─── example scam texts ────────────────────────────────────────────────────── */
@@ -110,7 +111,7 @@ export default function Scam() {
   const resultBg    = isScam ? 'rgba(239,68,68,0.08)'  : 'rgba(16,185,129,0.08)'
   const resultBorder = isScam ? 'rgba(239,68,68,0.25)' : 'rgba(16,185,129,0.25)'
   const scamLabel  = result
-    ? (isScam ? '⚠ Likely Scam' : '✓ Likely Legitimate')
+    ? (isScam ? <span className="flex items-center gap-2"><span className="font-bold">!</span> Likely Scam</span> : <span className="flex items-center gap-2"><span className="font-bold">✓</span> Likely Legitimate</span>)
     : null
 
   const canSubmit = !loading && text.trim().length >= 10
@@ -197,7 +198,6 @@ export default function Scam() {
               </>
             ) : (
               <>
-                <span>🔍</span>
                 Check for Scam
               </>
             )}
@@ -271,7 +271,7 @@ export default function Scam() {
                 color: feedback === 'up' ? '#10b981' : '#64748b',
               }}
             >
-              👍 Yes
+               Yes
             </button>
             <button
               onClick={() => handleFeedback('down')}
@@ -283,7 +283,7 @@ export default function Scam() {
                 color: feedback === 'down' ? '#ef4444' : '#64748b',
               }}
             >
-              👎 No
+               No
             </button>
             {feedback && (
               <span className="text-xs text-slate-600">Thanks for your feedback!</span>
