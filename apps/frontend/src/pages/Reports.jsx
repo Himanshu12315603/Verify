@@ -13,6 +13,7 @@
 import { useState, useMemo, useEffect, useCallback } from 'react'
 import { downloadReport, getReports } from '../lib/api'
 
+
 /* ─── verdict config ─────────────────────────────────────────────────────── */
 
 const V = {
@@ -23,7 +24,11 @@ const V = {
   SATIRE:     { label: 'Satire',     color: '#8b5cf6', bg: 'rgba(139,92,246,0.1)',  border: 'rgba(139,92,246,0.25)'  },
 }
 
-const SOURCE_ICONS = { url: '🔗', text: '📝', media: '🎬' }
+const SOURCE_ICONS = { 
+  url:   '[L]', 
+  text:  '[T]', 
+  media: '[M]' 
+}
 
 /* ─── mock reports ───────────────────────────────────────────────────────── */
 
@@ -154,7 +159,7 @@ function ReportCard({ report, onNavigate }) {
               {vs.label}
             </span>
             {/* Source type */}
-            <span className="text-xs text-slate-600">
+            <span className="text-xs text-slate-600 flex items-center gap-1">
               {SOURCE_ICONS[report.sourceType]} {report.sourceType}
             </span>
             {/* Category */}
@@ -172,10 +177,10 @@ function ReportCard({ report, onNavigate }) {
 
         {/* Expand chevron */}
         <span
-          className="text-slate-700 text-sm shrink-0 mt-1 transition-transform duration-200"
-          style={{ transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)' }}
+          className="text-slate-700 shrink-0 mt-1 transition-transform duration-200 text-xs font-bold"
+          style={{ transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)', display: 'inline-block' }}
         >
-          ▾
+          ▼
         </span>
       </div>
 
@@ -211,7 +216,9 @@ function ReportCard({ report, onNavigate }) {
                 try { await downloadReport(report.id) } catch (_) {}
               }}
             >
-              Export JSON ↓
+              <span className="flex items-center gap-1">
+                Export JSON ↓
+              </span>
             </button>
           </div>
         </div>
@@ -357,13 +364,12 @@ export default function Reports({ onNavigate }) {
       <div className="space-y-4 mb-7">
         {/* Search */}
         <div className="relative">
-          <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none select-none">🔍</span>
           <input
             type="search"
             value={query}
             onChange={(e) => applyQuery(e.target.value)}
             placeholder="Search reports by title or summary…"
-            className="input-field w-full pl-11"
+            className="input-field w-full pl-4"
           />
         </div>
 
@@ -411,7 +417,6 @@ export default function Reports({ onNavigate }) {
       {paged.length === 0 ? (
         /* Empty state */
         <div className="flex flex-col items-center justify-center py-20 text-center">
-          <span className="text-5xl mb-5">🗂️</span>
           <h3 className="text-white font-semibold mb-2">No reports found</h3>
           <p className="text-slate-600 text-sm max-w-xs mb-6">
             {query || filter !== 'ALL'
@@ -419,7 +424,9 @@ export default function Reports({ onNavigate }) {
               : 'Run a fact-check to generate your first report.'}
           </p>
           <button className="btn-primary px-7 py-3 text-sm" onClick={() => onNavigate('factcheck')}>
-            Start Fact Checking →
+            <span className="flex items-center gap-2">
+              Start Fact Checking →
+            </span>
           </button>
         </div>
       ) : (
@@ -472,7 +479,9 @@ export default function Reports({ onNavigate }) {
           className="btn-primary shrink-0 px-7 py-3 text-sm"
           onClick={() => onNavigate('factcheck')}
         >
-          New Analysis →
+          <span className="flex items-center gap-2">
+            New Analysis →
+          </span>
         </button>
       </div>
     </div>
