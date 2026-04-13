@@ -25,7 +25,7 @@
 ```bash
 # 1. Clone
 git clone <repo>
-cd cgcMohali
+cd  veryfi 
 
 # 2. Copy env files (fill in API keys later — mocks work out of the box)
 cp apps/backend/.env.example apps/backend/.env
@@ -113,10 +113,10 @@ Each team member has a dedicated onboarding guide:
 
 | Developer | Area | Guide |
 |-----------|------|-------|
-| **Ayo** | Heatmap (live map, MongoDB geo, WebSocket) | [docs/developers/AYO.md](docs/developers/AYO.md) |
-| **Ishaan** | AI Analysis (fact-check, deepfake, scam) | [docs/developers/ISHAAN.md](docs/developers/ISHAAN.md) |
-| **Leena** | Landing page + UI/UX, MongoDB | [docs/developers/LEENA.md](docs/developers/LEENA.md) |
-| **Fidel** | Chrome Extension (content script, popup) | [docs/developers/FIDEL.md](docs/developers/FIDEL.md) |
+| **Himanshu** | Heatmap (live map, MongoDB geo, WebSocket) | [docs/developers/AYO.md](docs/developers/AYO.md) |
+| **Aman** | AI Analysis (fact-check, deepfake, scam) | [docs/developers/ISHAAN.md](docs/developers/ISHAAN.md) |
+| **Himanshu** | Landing page + UI/UX, MongoDB | [docs/developers/LEENA.md](docs/developers/LEENA.md) |
+| **Alok** | Chrome Extension (content script, popup) | [docs/developers/FIDEL.md](docs/developers/FIDEL.md) |
 
 ## Deploy on Vultr
 
@@ -227,4 +227,4 @@ Veryfi provides **probabilistic** assessments. Results are not guaranteed to be 
 
 ---
 
-Built for HackLondon 2026.
+Built for Hackathon 2026.
