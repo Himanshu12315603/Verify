@@ -113,10 +113,10 @@ Each team member has a dedicated onboarding guide:
 
 | Developer | Area | Guide |
 |-----------|------|-------|
-| **Himanshu** | Heatmap (live map, MongoDB geo, WebSocket) | [docs/developers/AYO.md](docs/developers/AYO.md) |
-| **Aman** | AI Analysis (fact-check, deepfake, scam) | [docs/developers/ISHAAN.md](docs/developers/ISHAAN.md) |
+| **Himanshu** | Heatmap (live map, MongoDB geo, WebSocket) | [docs/developers/AYO.md](docs/developers/himanshu.md) |
+| **Aman** | AI Analysis (fact-check, deepfake, scam) | [docs/developers/ISHAAN.md](docs/developers/aman.md) |
 | **Himanshu** | Landing page + UI/UX, MongoDB | [docs/developers/LEENA.md](docs/developers/LEENA.md) |
-| **Alok** | Chrome Extension (content script, popup) | [docs/developers/FIDEL.md](docs/developers/FIDEL.md) |
+| **Alok** | Chrome Extension (content script, popup) | [docs/developers/FIDEL.md](docs/developers/Alok.md) |
 
 ## Deploy on Vultr
 
