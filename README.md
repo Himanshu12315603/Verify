@@ -1,6 +1,6 @@
 # Veryfi
 
-> AI-powered misinformation detection, deepfake analysis, and real-time heatmaps.
+> AI-powered misinformation detection, deepfake analyzer, and real-time heatmaps.
 
 ## What it does
 
