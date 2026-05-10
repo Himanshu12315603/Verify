@@ -2,6 +2,7 @@
 """
 seed_db.py — Populate MongoDB with sample data for local development.
 
+
 Inserts:
   - Sample geo-tagged misinformation events (for Phase 3 heatmap demo)
   - Creates required indexes
